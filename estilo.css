@@ -52,7 +52,6 @@ main { max-width: 980px; margin: 0 auto; padding: 8px 20px 40px; }
 .abertura p { margin: 0 0 14px; color: var(--texto-2); max-width: 34em; }
 .aviso-loja { display: inline-block; background: var(--pendente-bg); color: var(--pendente); font-weight: 700; font-size: 15px; padding: 6px 12px; border-radius: 8px; }
 .tela { margin: 0; }
-.tela img { display: block; width: 100%; height: auto; border-radius: 28px; border: 8px solid var(--texto); }
 .tela figcaption { font-size: 13px; color: var(--texto-2); text-align: center; margin-top: 8px; }
 
 section { padding: 28px 0; border-top: 1px solid var(--borda); }
@@ -86,11 +85,6 @@ section h2 { font-size: 24px; margin: 0 0 14px; color: var(--floresta); }
 
 .planos th:first-child { width: 50%; }
 
-/* Vídeo de demonstração */
-.demo { display: grid; grid-template-columns: 1fr 270px; gap: 48px; align-items: center; }
-.demo p { color: var(--texto-2); max-width: 34em; }
-.tela-video { display: block; width: 100%; height: auto; border-radius: 28px; border: 8px solid var(--texto); background: var(--texto); }
-
 /* Passo a passo com telas */
 .passos-telas { list-style: none; margin: 0; padding: 0 0 8px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; counter-reset: passo; }
 .passos-telas li { counter-increment: passo; font-size: 15px; color: var(--texto-2); }
@@ -103,6 +97,38 @@ section h2 { font-size: 24px; margin: 0 0 14px; color: var(--floresta); }
   .passos-telas li { scroll-snap-align: start; }
 }
 @media (max-width: 760px) {
-  .demo { grid-template-columns: 1fr; gap: 20px; }
-  .tela-video { max-width: 260px; margin: 0 auto; }
+}
+
+/* Moldura de celular: a tela do app sempre na proporção real (390 x 844) */
+.aparelho {
+  width: 100%;
+  padding: 9px;
+  border-radius: 46px;
+  background: var(--texto);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08) inset, 0 18px 40px -18px rgba(6, 78, 59, 0.45);
+}
+.aparelho img,
+.aparelho video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 390 / 844;
+  object-fit: contain;
+  border-radius: 37px;
+  background: var(--fundo);
+}
+
+/* Vídeo de demonstração */
+.demo { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 56px; align-items: center; }
+.demo-texto p { color: var(--texto-2); max-width: 34em; margin: 0 0 18px; }
+.roteiro { list-style: none; margin: 0; padding: 0; counter-reset: roteiro; }
+.roteiro li { display: grid; grid-template-columns: 3.2em 1fr; gap: 8px; padding: 10px 0; border-top: 1px solid var(--borda); color: var(--texto); }
+.roteiro li:last-child { border-bottom: 1px solid var(--borda); }
+.roteiro .tempo { color: var(--verde-escuro); font-weight: 700; font-variant-numeric: tabular-nums; }
+.aparelho-demo { max-width: 320px; justify-self: end; }
+
+@media (max-width: 760px) {
+  .demo { grid-template-columns: 1fr; gap: 24px; }
+  .aparelho-demo { order: -1; justify-self: center; max-width: 280px; }
+  .tela { max-width: 280px; }
 }
