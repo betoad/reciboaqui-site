@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>ReciboAqui: Gerador de Recibo</title>
-<meta name="description" content="App para emitir recibos com valor por extenso e enviar pelo WhatsApp. Funciona sem internet.">
+<meta name="description" content="App para emitir recibos com valor por extenso e Pix, e enviar pelo WhatsApp. Funciona sem internet.">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="stylesheet" href="estilo.css">
 </head>
@@ -26,23 +26,56 @@
   <div>
     <h1>Recibo rápido na palma da mão</h1>
     <p>O ReciboAqui é um app para quem presta serviço e precisa entregar um recibo na hora: eletricista, diarista, professor particular, fotógrafo, MEI.</p>
-    <p>Você digita o nome do cliente e o valor. O app escreve o valor por extenso, monta o recibo e você manda pelo WhatsApp. Funciona sem internet e sem cadastro.</p>
+    <p>Você digita o nome do cliente e o valor. O app escreve o valor por extenso, monta o recibo e você manda pelo WhatsApp. Se o cliente ainda vai pagar, o recibo já sai com o QR Code do seu Pix. Funciona sem internet e sem cadastro.</p>
     <p class="aviso-loja">Em breve na Google Play.</p>
   </div>
   <figure class="tela">
-    <img src="img/app-inicio.jpg" width="780" height="1688" alt="Tela inicial do ReciboAqui com o resumo do mês (recebido e pendente) e a lista de recibos emitidos.">
+    <img src="img/app-inicio.jpg" width="780" height="1688" alt="Tela inicial do ReciboAqui com o resumo do mês (recebido e pendente), o atalho do extrato de caixa e a lista de recibos.">
     <figcaption>Tela inicial do app, com dados de exemplo.</figcaption>
   </figure>
 </div>
 
+<section aria-labelledby="video">
+  <div class="demo">
+    <div>
+      <h2 id="video">Um recibo em 20 segundos</h2>
+      <p>Gravação da tela do app, sem cortes: nome do cliente, valor, descrição, forma de pagamento e Gerar Recibo. O valor por extenso aparece enquanto você digita.</p>
+      <p class="nota">O vídeo não tem som.</p>
+    </div>
+    <video class="tela-video" src="img/demo.mp4" poster="img/demo-capa.jpg" width="540" height="1168" controls muted loop playsinline preload="none" aria-label="Vídeo: criando um recibo de R$ 180,50 no ReciboAqui"></video>
+  </div>
+</section>
+
 <section aria-labelledby="como">
   <h2 id="como">Como funciona</h2>
-  <ol class="passos">
-    <li>Digite o nome do cliente, o valor e o que foi feito. Clientes que você já atendeu aparecem como sugestão.</li>
-    <li>Escolha a forma de pagamento (Pix, dinheiro, cartão ou transferência) e se já foi pago ou está pendente.</li>
-    <li>Toque em Gerar Recibo. O valor sai por extenso, por exemplo: R$ 150,50, cento e cinquenta reais e cinquenta centavos.</li>
-    <li>Envie a imagem pelo WhatsApp. Quando o cliente pagar um recibo pendente, é só marcar como pago.</li>
+  <ol class="passos-telas">
+    <li>
+      <img src="img/passo-1-tutorial.jpg" width="540" height="1169" loading="lazy" alt="Tutorial na primeira abertura do app, passo 1 de 4: comece pelo seu Perfil.">
+      <strong>Na primeira vez, um tutorial curto</strong>
+      <span>Quatro passos mostram onde fica cada coisa. Comece pelo Perfil: seu nome, CPF ou CNPJ, telefone, cidade e chave Pix.</span>
+    </li>
+    <li>
+      <img src="img/passo-2-novo-recibo.jpg" width="540" height="1169" loading="lazy" alt="Formulário de novo recibo com cliente, valor, descrição, forma de pagamento, status e data.">
+      <strong>Preencha o recibo</strong>
+      <span>Cliente, valor e o que foi feito. Clientes que você já atendeu aparecem como sugestão. Escolha Pix, dinheiro, cartão ou transferência.</span>
+    </li>
+    <li>
+      <img src="img/passo-3-recibo.jpg" width="540" height="1169" loading="lazy" alt="Recibo pronto de R$ 450,00 com o valor por extenso e o botão Enviar pelo WhatsApp.">
+      <strong>Envie pelo WhatsApp</strong>
+      <span>O recibo sai com o valor por extenso, a cidade e a data. Você manda a imagem para o cliente em um toque.</span>
+    </li>
+    <li>
+      <img src="img/passo-4-pix.jpg" width="540" height="1169" loading="lazy" alt="Recibo pendente com a faixa Aguardando pagamento e o QR Code Pix no rodapé.">
+      <strong>Pendente? Vai com Pix</strong>
+      <span>O recibo pendente mostra "Aguardando pagamento" e o QR Code do seu Pix. O botão Enviar código Pix manda o copia e cola em mensagem separada.</span>
+    </li>
+    <li>
+      <img src="img/passo-5-extrato.jpg" width="540" height="1169" loading="lazy" alt="Extrato de caixa do mês com recebido, a receber, total e a lista de recibos.">
+      <strong>Feche o mês no extrato (Pro)</strong>
+      <span>Recebido, a receber e total do período, com prévia do PDF antes de compartilhar.</span>
+    </li>
   </ol>
+  <p class="nota">Telas reais do app, com dados de exemplo.</p>
 </section>
 
 <section aria-labelledby="planos">
@@ -54,10 +87,11 @@
     <tbody>
       <tr><th scope="row">Recibos</th><td>3 por mês</td><td>Ilimitados</td></tr>
       <tr><th scope="row">Envio</th><td>Imagem</td><td>Imagem e PDF</td></tr>
+      <tr><th scope="row">QR Code e Pix copia e cola no recibo pendente</th><td>Sim</td><td>Sim</td></tr>
       <tr><th scope="row">Selo do ReciboAqui no rodapé</th><td>Sim</td><td>Não</td></tr>
       <tr><th scope="row">Logotipo da sua empresa</th><td>Não</td><td>Sim</td></tr>
-      <tr><th scope="row">Assinatura desenhada na tela</th><td>Não</td><td>Sim</td></tr>
-      <tr><th scope="row">Extrato de caixa por período, em PDF</th><td>Não</td><td>Sim</td></tr>
+      <tr><th scope="row">Assinatura desenhada na tela ou enviada como imagem</th><td>Não</td><td>Sim</td></tr>
+      <tr><th scope="row">Extrato de caixa por período, com prévia do PDF</th><td>Não</td><td>Sim</td></tr>
     </tbody>
   </table>
   <p class="nota">O Pro é mensal ou anual, pago pela loja do celular e renovado automaticamente até você cancelar.</p>
@@ -65,7 +99,7 @@
 
 <section aria-labelledby="dados">
   <h2 id="dados">Seus dados ficam no seu celular</h2>
-  <p>Recibos, clientes, logotipo e assinatura são guardados só no aparelho. O app não tem conta, não mostra anúncios e não usa rastreadores. Detalhes na <a href="privacidade/">Política de Privacidade</a>.</p>
+  <p>Recibos, clientes, logotipo e assinatura são guardados só no aparelho. O código Pix também é gerado ali, sem internet. O app não recebe nem intermedeia pagamentos: o cliente paga direto para a sua chave, pelo app do banco dele. Não há conta, anúncios nem rastreadores. Detalhes na <a href="privacidade/">Política de Privacidade</a>.</p>
 </section>
 
 <section aria-labelledby="contato">

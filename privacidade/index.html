@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Política de Privacidade | ReciboAqui</title>
 <meta name="description" content="Como o app ReciboAqui trata os seus dados: tudo fica no seu celular, sem cadastro e sem servidor.">
@@ -31,10 +31,11 @@
 <h2>2. Dados que você guarda no app</h2>
 <p>Para emitir recibos, você pode digitar no app:</p>
 <ul>
-  <li><strong>Dados do emissor (você ou sua empresa):</strong> nome ou razão social, CPF ou CNPJ, telefone/WhatsApp, chave Pix e cidade.</li>
+  <li><strong>Dados do emissor (você ou sua empresa):</strong> nome ou razão social, CPF ou CNPJ, telefone/WhatsApp, chave Pix e cidade. Esses dados aparecem nos recibos que você envia.</li>
   <li><strong>Dados dos seus clientes:</strong> nome do cliente.</li>
   <li><strong>Dados dos recibos:</strong> número, valor, descrição do serviço ou produto, forma de pagamento, situação (pago ou pendente) e datas.</li>
-  <li><strong>Plano Pro:</strong> o logotipo da sua empresa (imagem escolhida na galeria) e a sua assinatura desenhada na tela.</li>
+  <li><strong>Plano Pro:</strong> o logotipo da sua empresa e a sua assinatura, desenhada na tela ou enviada como imagem (PNG ou JPG) escolhida na galeria.</li>
+  <li><strong>Preferências do app:</strong> por exemplo, se você já viu o tutorial da tela inicial.</li>
 </ul>
 <p>Esses dados ficam <strong>somente no armazenamento do seu aparelho</strong>, num banco de dados local. Eles não são enviados para nós nem para terceiros pelo app. Por isso, não temos como consultá-los, corrigi-los ou recuperá-los por você.</p>
 <p>Quando você registra dados de clientes, você é o responsável por eles perante a LGPD. O ReciboAqui é apenas a ferramenta que os guarda no seu aparelho.</p>
@@ -42,11 +43,12 @@
 <p>O pagamento da assinatura é feito pela <strong>Google Play</strong> (Android) ou pela <strong>App Store da Apple</strong> (iOS). Nós não recebemos nem guardamos dados de cartão ou de pagamento.</p>
 <p>Para confirmar se a sua assinatura está ativa, o app usa o serviço <strong>RevenueCat</strong> (RevenueCat, Inc.). Ao abrir o app ou fazer uma compra, o RevenueCat recebe um identificador anônimo gerado pelo app, o histórico de compras e assinaturas da loja e dados técnicos da conexão, como o endereço IP (usado para estimar o país). O app não envia ao RevenueCat seu nome, CPF/CNPJ, telefone, clientes ou recibos. A política do RevenueCat está em <a rel="noopener noreferrer" href="https://www.revenuecat.com/privacy">https://www.revenuecat.com/privacy</a>.</p>
 <p>A finalidade é executar o contrato de assinatura que você pediu (LGPD, art. 7º, V). Os dados da compra também são tratados pela Google ou pela Apple, conforme as políticas delas.</p>
-<h2>4. Compartilhamento feito por você</h2>
-<p>O app só envia um recibo quando <strong>você</strong> toca em "Enviar pelo WhatsApp" ou "Enviar em PDF". Nesse momento, o app cria a imagem (PNG) ou o PDF no seu aparelho e abre a tela de compartilhamento do sistema. Você escolhe para quem e por qual app enviar (WhatsApp, e-mail etc.). A partir daí, o tratamento segue as regras do app que você escolheu.</p>
+<h2>4. Envio de recibos e Pix</h2>
+<p>O app só envia algo quando <strong>você</strong> toca em um botão de envio: "Enviar pelo WhatsApp", "Enviar em PDF", "Enviar código Pix" ou o compartilhamento do extrato de caixa. Nesse momento, o app cria a imagem (PNG), o PDF ou o texto no seu aparelho e abre a tela de compartilhamento do sistema. A prévia do PDF também é montada no próprio aparelho, sem internet. Você escolhe para quem e por qual app enviar (WhatsApp, e-mail etc.). A partir daí, o tratamento segue as regras do app que você escolheu.</p>
+<p><strong>Pix:</strong> em recibos pendentes, o app gera no próprio aparelho um QR Code e um código "Pix copia e cola" com a sua chave Pix, o seu nome, a cidade e o valor do recibo. Esse código vai no recibo e, se você quiser, é enviado como mensagem. O ReciboAqui <strong>não processa, não recebe e não intermedeia pagamentos</strong>: o cliente paga pelo app do banco dele, direto para a sua chave, e o app não fica sabendo se o pagamento aconteceu. Ao tocar em "Copiar Pix copia e cola", o código vai para a área de transferência do seu celular.</p>
 <h2>5. Permissões do aparelho</h2>
 <ul>
-  <li><strong>Fotos (somente para o logotipo, Pro):</strong> no Android, o app usa o seletor de fotos do sistema e não pede acesso à sua galeria inteira; só recebe a imagem que você escolher. No iOS, o sistema pode pedir permissão para acessar as fotos. A imagem escolhida é copiada para a área do app no seu aparelho.</li>
+  <li><strong>Fotos (somente para o logotipo e a imagem da assinatura, Pro):</strong> no Android, o app usa o seletor de fotos do sistema e não pede acesso à sua galeria inteira; só recebe a imagem que você escolher. No iOS, o sistema pode pedir permissão para acessar as fotos. A imagem escolhida é copiada para a área do app no seu aparelho.</li>
   <li><strong>Câmera, microfone, localização e contatos:</strong> o app não usa.</li>
 </ul>
 <h2>6. O que o app não faz</h2>
