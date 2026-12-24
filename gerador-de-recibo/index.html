@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self' data:; style-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Gerador de recibo online grátis e sem cadastro | ReciboAqui</title>
+<meta name="description" content="Faça um recibo online grátis pelo celular ou computador. Preencha, veja o recibo pronto com o valor por extenso e envie a imagem ou imprima. Sem cadastro.">
+<link rel="canonical" href="https://reciboaqui.com.br/gerador-de-recibo/">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="stylesheet" href="../estilo.css?v=57ebd498">
+<link rel="stylesheet" href="../modelo-de-recibo/modelo.css?v=7d83cca9">
+<link rel="stylesheet" href="gerador.css?v=eebbeb87">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="faixa">
+    <a class="marca" href="../"><img src="../img/icone.svg" alt="" width="36" height="36"><span class="nome">Recibo<span>Aqui</span></span></a>
+    <nav aria-label="Páginas">
+      <a href="../modelo-de-recibo/">Modelo de recibo</a>
+      <a href="../privacidade/">Privacidade</a>
+      <a href="../termos/">Termos</a>
+    </nav>
+  </div>
+</header>
+<main id="conteudo">
+<div class="gerador-topo">
+  <h1>Gerador de recibo online</h1>
+  <p>Preencha, confira e envie. É grátis e não pede cadastro. O que você digita fica no seu aparelho.</p>
+</div>
+
+<div class="gerador">
+  <form id="formulario" novalidate autocomplete="off">
+    <fieldset>
+      <legend>Quem recebeu o dinheiro</legend>
+      <div class="campo">
+        <label for="emissor">Seu nome ou empresa</label>
+        <input id="emissor" type="text" maxlength="80" autocapitalize="words" aria-describedby="erro-emissor">
+        <p class="erro" id="erro-emissor" hidden></p>
+      </div>
+      <div class="campo">
+        <label for="doc-emissor">Seu CPF ou CNPJ <span>(opcional)</span></label>
+        <input id="doc-emissor" type="text" maxlength="18" autocapitalize="characters" spellcheck="false" aria-describedby="erro-doc-emissor">
+        <p class="erro" id="erro-doc-emissor" hidden></p>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Quem pagou</legend>
+      <div class="campo">
+        <label for="cliente">Nome do cliente</label>
+        <input id="cliente" type="text" maxlength="80" autocapitalize="words" aria-describedby="erro-cliente">
+        <p class="erro" id="erro-cliente" hidden></p>
+      </div>
+      <div class="campo">
+        <label for="doc-cliente">CPF ou CNPJ do cliente <span>(opcional)</span></label>
+        <input id="doc-cliente" type="text" maxlength="18" autocapitalize="characters" spellcheck="false" aria-describedby="erro-doc-cliente">
+        <p class="erro" id="erro-doc-cliente" hidden></p>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>O pagamento</legend>
+      <div class="campo">
+        <label for="valor">Valor recebido</label>
+        <input id="valor" class="valor" type="text" inputmode="numeric" placeholder="R$ 0,00" aria-describedby="extenso erro-valor">
+        <p class="ajuda" id="extenso" aria-live="polite">O valor por extenso aparece aqui.</p>
+        <p class="erro" id="erro-valor" hidden></p>
+      </div>
+      <div class="campo">
+        <label for="descricao">Referente a</label>
+        <textarea id="descricao" rows="2" maxlength="240" placeholder="Ex.: pintura da sala e do corredor" aria-describedby="erro-descricao"></textarea>
+        <p class="erro" id="erro-descricao" hidden></p>
+      </div>
+      <div class="par">
+        <div class="campo">
+          <label for="forma">Forma de pagamento</label>
+          <select id="forma"><option>Pix</option><option>Dinheiro</option><option>Cartão</option><option>Transferência</option></select>
+        </div>
+        <div class="campo">
+          <label for="data">Data</label>
+          <input id="data" type="date" aria-describedby="erro-data">
+          <p class="erro" id="erro-data" hidden></p>
+        </div>
+      </div>
+      <div class="campo">
+        <label for="cidade">Cidade <span>(opcional)</span></label>
+        <input id="cidade" type="text" maxlength="50" autocapitalize="words" placeholder="Ex.: Campinas - SP">
+      </div>
+    </fieldset>
+  </form>
+
+  <section class="resultado" aria-labelledby="pronto">
+    <h2 id="pronto">Seu recibo</h2>
+    <img id="recibo" width="1080" height="1300" alt="Prévia do recibo. Preencha os campos para completar.">
+    <div class="acoes">
+      <button class="botao-modelo" id="enviar" type="button" hidden>Enviar recibo</button>
+      <button class="botao-modelo botao-claro" id="baixar" type="button">Baixar imagem</button>
+      <button class="botao-modelo botao-claro" id="imprimir" type="button">Imprimir</button>
+    </div>
+    <p class="nota" id="aviso" role="status">Confira os dados antes de enviar.</p>
+    <button class="limpar" id="limpar" type="button">Limpar e fazer outro</button>
+    <noscript><p>Para usar o gerador, ative o JavaScript do navegador ou baixe o <a href="../modelo-de-recibo/">modelo em PDF e Word</a>.</p></noscript>
+  </section>
+</div>
+
+<section aria-labelledby="app">
+  <div class="no-app">
+    <div>
+      <h2 id="app">Faz recibo toda semana?</h2>
+      <p>Aqui você começa do zero a cada recibo. O app ReciboAqui guarda seus dados e seus clientes, numera os recibos e mostra quanto você recebeu e quanto falta receber. Se o cliente ainda não pagou, o recibo sai com o QR Code do seu Pix. Funciona sem internet, e o plano grátis faz 3 recibos por mês.</p>
+      <p><span class="aviso-loja">Em breve no Google Play</span></p>
+      <div class="downloads"><a class="botao-modelo" href="../">Conhecer o app</a></div>
+    </div>
+    <div class="aparelho"><img src="../img/app-inicio.jpg" width="540" height="1169" loading="lazy" alt="Tela inicial do app, com o total recebido no mês, o total pendente e a lista de recibos."></div>
+  </div>
+</section>
+
+<section aria-labelledby="duvidas">
+  <div class="coluna">
+    <h2 id="duvidas">Dúvidas comuns</h2>
+    <h3>Meus dados ficam guardados no site?</h3>
+    <p>Não. O recibo é montado no seu próprio navegador, e nada do que você digita é enviado para nós. Ao fechar a página, os dados somem, então salve a imagem.</p>
+    <h3>Precisa assinar?</h3>
+    <p>A assinatura de quem recebeu dá mais força ao recibo. Imprima e assine na linha, ou assine a imagem no próprio celular antes de enviar.</p>
+    <h3>Este recibo serve como nota fiscal?</h3>
+    <p>Não. O recibo prova que o pagamento foi feito. Quando a nota fiscal é obrigatória, ela precisa ser emitida do mesmo jeito.</p>
+    <h3>O cliente ainda não pagou. Posso usar?</h3>
+    <p>Espere o pagamento cair. O recibo diz que você já recebeu o dinheiro.</p>
+  </div>
+</section>
+
+<section aria-labelledby="outros">
+  <div class="coluna">
+    <h2 id="outros">Prefere preencher à mão?</h2>
+    <ul>
+      <li><a href="../modelo-de-recibo/">Recibo simples</a>: em PDF e Word, para qualquer pagamento.</li>
+      <li><a href="../recibo-de-aluguel/">Recibo de aluguel</a>: com aluguel, condomínio e IPTU separados.</li>
+      <li><a href="../recibo-de-prestacao-de-servico/">Recibo de prestação de serviço</a>: com sinal e parcela.</li>
+      <li><a href="../recibo-de-diarista/">Recibo de diarista</a>: com dias trabalhados e transporte.</li>
+      <li><a href="../valor-por-extenso/">Valor por extenso</a>: tabela pronta e regras.</li>
+    </ul>
+    <p class="nota">Esta página traz informações gerais e não substitui a orientação de um advogado ou contador.</p>
+  </div>
+</section>
+</main>
+<footer class="rodape">
+  <div class="faixa">
+    <p>52.174.667 ROBERTO PEREIRA DOS SANTOS · CNPJ 52.174.667/0001-04</p>
+    <p><a href="mailto:suporte@reciboaqui.com.br">suporte@reciboaqui.com.br</a></p>
+  </div>
+</footer>
+<script src="gerador.js?v=c9791dd9"></script>
+</body>
+</html>
