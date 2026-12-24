@@ -310,7 +310,6 @@
     }
   });
   $('baixar').addEventListener('click', () => { if (validar()) baixar(); });
-  $('imprimir').addEventListener('click', () => { if (validar()) window.print(); });
   $('limpar').addEventListener('click', () => {
     // O nome e o documento de quem recebeu continuam, para o próximo recibo.
     for (const id of ['cliente', 'doc-cliente', 'valor', 'descricao']) $(id).value = '';
@@ -324,7 +323,7 @@
   $('data').value = hoje();
   try {
     $('enviar').hidden = !navigator.canShare({ files: [new File([''], 'recibo.png', { type: 'image/png' })] });
-  } catch (_) { /* navegador sem compartilhamento: ficam baixar e imprimir */ }
+  } catch (_) { /* navegador sem compartilhamento: fica só o baixar */ }
   if ($('enviar').hidden) $('baixar').classList.remove('botao-claro');
   atualizar();
 })();

@@ -6,12 +6,12 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self' data:; style-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Gerador de recibo online grátis e sem cadastro | ReciboAqui</title>
-<meta name="description" content="Faça um recibo online grátis pelo celular ou computador. Preencha, veja o recibo pronto com o valor por extenso e envie a imagem ou imprima. Sem cadastro.">
+<meta name="description" content="Faça um recibo online grátis pelo celular ou computador. Preencha, veja o recibo pronto com o valor por extenso e envie a imagem pelo WhatsApp. Sem cadastro.">
 <link rel="canonical" href="https://reciboaqui.com.br/gerador-de-recibo/">
 <link rel="icon" type="image/png" href="../favicon.png">
 <link rel="stylesheet" href="../estilo.css?v=57ebd498">
 <link rel="stylesheet" href="../modelo-de-recibo/modelo.css?v=7d83cca9">
-<link rel="stylesheet" href="gerador.css?v=eebbeb87">
+<link rel="stylesheet" href="gerador.css?v=ece872d6">
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -19,7 +19,8 @@
   <div class="faixa">
     <a class="marca" href="../"><img src="../img/icone.svg" alt="" width="36" height="36"><span class="nome">Recibo<span>Aqui</span></span></a>
     <nav aria-label="Páginas">
-      <a href="../modelo-de-recibo/">Modelo de recibo</a>
+      <a href="./" aria-current="page">Gerador</a>
+      <a href="../modelo-de-recibo/">Modelos</a>
       <a href="../privacidade/">Privacidade</a>
       <a href="../termos/">Termos</a>
     </nav>
@@ -96,7 +97,6 @@
     <div class="acoes">
       <button class="botao-modelo" id="enviar" type="button" hidden>Enviar recibo</button>
       <button class="botao-modelo botao-claro" id="baixar" type="button">Baixar imagem</button>
-      <button class="botao-modelo botao-claro" id="imprimir" type="button">Imprimir</button>
     </div>
     <p class="nota" id="aviso" role="status">Confira os dados antes de enviar.</p>
     <button class="limpar" id="limpar" type="button">Limpar e fazer outro</button>
@@ -122,7 +122,7 @@
     <h3>Meus dados ficam guardados no site?</h3>
     <p>Não. O recibo é montado no seu próprio navegador, e nada do que você digita é enviado para nós. Ao fechar a página, os dados somem, então salve a imagem.</p>
     <h3>Precisa assinar?</h3>
-    <p>A assinatura de quem recebeu dá mais força ao recibo. Imprima e assine na linha, ou assine a imagem no próprio celular antes de enviar.</p>
+    <p>A assinatura de quem recebeu dá mais força ao recibo. Depois de salvar a imagem, dá para assinar em cima da linha pelo editor de fotos do celular, antes de enviar.</p>
     <h3>Este recibo serve como nota fiscal?</h3>
     <p>Não. O recibo prova que o pagamento foi feito. Quando a nota fiscal é obrigatória, ela precisa ser emitida do mesmo jeito.</p>
     <h3>O cliente ainda não pagou. Posso usar?</h3>
@@ -150,6 +150,6 @@
     <p><a href="mailto:suporte@reciboaqui.com.br">suporte@reciboaqui.com.br</a></p>
   </div>
 </footer>
-<script src="gerador.js?v=c9791dd9"></script>
+<script src="gerador.js?v=94b65b1f"></script>
 </body>
 </html>
