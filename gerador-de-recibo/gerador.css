@@ -16,7 +16,7 @@
 }
 .campo textarea { resize: vertical; }
 .campo input[type="date"] { height: 52px; text-align: left; }
-.campo input::-webkit-date-and-time-value { text-align: left; }
+.campo input::-webkit-date-and-time-value { text-align: left; white-space: nowrap; }
 .campo select {
   padding-right: 38px; background-repeat: no-repeat; background-position: right 14px center;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23475569' stroke-width='2'%3E%3Cpath d='M1 1l6 6 6-6'/%3E%3C/svg%3E");
@@ -44,4 +44,9 @@
   .gerador { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .gerador .resultado { position: static; }
   .gerador-topo h1 { font-size: 31px; }
+}
+
+/* No celular a data fica na linha inteira: o iPhone escreve "24 de dez. de 2026" */
+@media (max-width: 560px) {
+  .par { grid-template-columns: minmax(0, 1fr); gap: 0; }
 }

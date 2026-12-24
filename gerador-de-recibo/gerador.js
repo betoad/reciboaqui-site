@@ -102,11 +102,14 @@
   const ctx = tela.getContext('2d');
   const fonte = (tamanho, peso) => { ctx.font = `${peso || 400} ${tamanho}px ${FONTE}`; };
 
-  /** Quebra em linhas; palavra maior que a linha é cortada. */
+  /** Espaço que não quebra linha: mantém juntos "R$ 1.500,00" e "CPF 000...". */
+  const juntos = (texto) => texto.replace(/ /g, '\u00a0');
+
+  /** Quebra em linhas só no espaço comum; palavra maior que a linha é cortada. */
   function quebrar(texto, largura) {
     const linhas = [];
     let atual = '';
-    for (let palavra of texto.split(/\s+/).filter(Boolean)) {
+    for (let palavra of texto.split(/ +/).filter(Boolean)) {
       if (ctx.measureText(atual ? `${atual} ${palavra}` : palavra).width <= largura) {
         atual = atual ? `${atual} ${palavra}` : palavra;
         continue;
@@ -163,8 +166,8 @@
     if (r.centavos) { y += 6; bloco(`(${valorPorExtenso(r.centavos)})`, { tamanho: 36, cor: COR.texto2 }); }
     y += 36;
 
-    const pagador = (r.cliente || '[nome do cliente]') + (r.docCliente ? `, ${r.docCliente}` : '');
-    const quantia = r.centavos ? `${formatarReais(r.centavos)} (${valorPorExtenso(r.centavos)})` : '[valor]';
+    const pagador = (r.cliente || '[nome do cliente]') + (r.docCliente ? `, ${juntos(r.docCliente)}` : '');
+    const quantia = r.centavos ? `${juntos(formatarReais(r.centavos))} (${valorPorExtenso(r.centavos)})` : '[valor]';
     const referente = (r.descricao || '[serviço ou produto]').replace(/[.\s]+$/, '');
     bloco(`Recebi de ${pagador}, a quantia de ${quantia}, referente a ${referente}.`, { tamanho: 38, linha: 1.5 });
     y += 36;
