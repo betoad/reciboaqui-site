@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Pagar com Pix | ReciboAqui</title>
+<meta name="description" content="Copie o código Pix e cole no aplicativo do seu banco.">
+<meta property="og:title" content="Pagar com Pix">
+<meta property="og:description" content="Copie o código Pix e cole no aplicativo do seu banco.">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="stylesheet" href="../estilo.css?v=d8d898b5">
+<link rel="stylesheet" href="pix.css?v=5ad6ab4e">
+</head>
+<body>
+<header class="topo">
+  <div class="faixa">
+    <a class="marca" href="../"><img src="../img/icone.svg" alt="" width="36" height="36"><span class="nome">Recibo<span>Aqui</span></span></a>
+  </div>
+</header>
+<main id="conteudo" class="pix">
+<div id="pix" hidden>
+  <h1>Pagar com Pix</h1>
+  <p class="valor" id="valor"></p>
+  <p class="quem">Para <strong id="nome"></strong></p>
+  <button class="copiar" id="copiar" type="button">Copiar código Pix</button>
+  <p class="aviso-copia" id="resultado" role="status"></p>
+  <ol class="como">
+    <li>Abra o aplicativo do seu banco.</li>
+    <li>Na área do Pix, escolha <strong>Pix copia e cola</strong>.</li>
+    <li>Cole o código, confira e pague.</li>
+  </ol>
+  <p class="cuidado"><strong>Antes de confirmar, veja no banco o nome de quem recebe.</strong> Se não for quem você contratou, não pague.</p>
+  <label for="codigo">Código Pix</label>
+  <textarea id="codigo" rows="6" readonly spellcheck="false"></textarea>
+  <p class="nota">O ReciboAqui só mostra o código que o profissional criou no aplicativo. O pagamento é feito no seu banco, direto para ele.</p>
+</div>
+<div id="invalido" hidden>
+  <h1>Este link do Pix está incompleto</h1>
+  <p>Volte à conversa e toque no link de novo. Se continuar assim, peça para o profissional enviar outra vez.</p>
+</div>
+<noscript><p>Para ver o código, ative o JavaScript do navegador ou peça o código Pix direto ao profissional.</p></noscript>
+</main>
+<footer class="rodape">
+  <div class="faixa">
+    <p>52.174.667 ROBERTO PEREIRA DOS SANTOS · CNPJ 52.174.667/0001-04</p>
+    <p><a href="../privacidade/">Privacidade</a> · <a href="mailto:suporte@reciboaqui.com.br">suporte@reciboaqui.com.br</a></p>
+  </div>
+</footer>
+<script src="pix.js?v=339f8f6d"></script>
+</body>
+</html>
