@@ -84,7 +84,17 @@
     }
   }
 
-  async function copiar() {
+  /** O próprio botão tocado responde "Copiado" e volta ao texto dele. */
+  function responder(botao) {
+    const rotulo = botao.querySelector('span');
+    if (!botao.dataset.texto) botao.dataset.texto = rotulo.textContent;
+    rotulo.textContent = 'Copiado';
+    clearTimeout(Number(botao.dataset.espera));
+    botao.dataset.espera = String(setTimeout(() => { rotulo.textContent = botao.dataset.texto; }, 3000));
+  }
+
+  async function copiar(evento) {
+    const botao = evento.currentTarget;
     let copiou = false;
     try {
       await navigator.clipboard.writeText(el('codigo').value);
@@ -92,12 +102,14 @@
     } catch (e) {
       copiou = copiarSelecionando();
     }
+    if (copiou) responder(botao);
     el('resultado').textContent = copiou
       ? 'Código copiado. Agora abra o aplicativo do seu banco.'
-      : 'Não deu para copiar sozinho. Segure o dedo no código abaixo e toque em Copiar.';
+      : 'Não deu para copiar sozinho. Segure o dedo no código no fim da página e toque em Copiar.';
   }
 
   el('copiar').addEventListener('click', copiar);
+  el('copiar-menor').addEventListener('click', copiar);
   window.addEventListener('hashchange', mostrar);
   mostrar();
 })();
