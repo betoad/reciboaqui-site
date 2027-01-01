@@ -38,8 +38,8 @@ a:focus-visible { outline: 3px solid var(--menta); outline-offset: 2px; border-r
 .marca:hover { color: #FFFFFF; }
 .marca img { width: 36px; height: 36px; }
 .marca .nome span { color: var(--verde); }
-.topo nav a { color: #D1FAE5; text-decoration: none; margin-left: 18px; font-size: 15px; }
-.topo nav a:first-child { margin-left: 0; }
+.topo nav { display: flex; flex-wrap: wrap; column-gap: 18px; }
+.topo nav a { color: #D1FAE5; text-decoration: none; padding: 6px 0; font-size: 15px; }
 .topo nav a:hover, .topo nav a[aria-current="page"] { color: #FFFFFF; text-decoration: underline; }
 
 main { max-width: 980px; margin: 0 auto; padding: 8px 20px 40px; }
@@ -83,8 +83,15 @@ section h2 { font-size: 24px; margin: 0 0 14px; color: var(--floresta); }
   .abertura { grid-template-columns: 1fr; gap: 28px; padding-top: 28px; }
   .abertura h1 { font-size: 32px; }
   .tela { max-width: 260px; margin: 0 auto; }
-  .topo nav a { margin-left: 14px; }
+  .topo .faixa { row-gap: 8px; }
+  .topo nav { column-gap: 10px; }
+  .topo nav a { font-size: 14px; }
   .botao-loja { width: 100%; }
+}
+
+@media (max-width: 389px) {
+  .topo nav { column-gap: 9px; }
+  .topo nav a { font-size: 13px; }
 }
 
 .planos th:first-child { width: 50%; }
